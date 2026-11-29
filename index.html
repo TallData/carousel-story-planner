@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Plan the story, visuals, and production brief for a carousel.">
+  <title>Carousel Story Planner</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <style>
+    :root{--ink:#09171e;--red:#db3a34;--blue:#25adcb;--mist:#92b7be;--yellow:#f9c611;--cream:#f4edda;--paper:#fffdf7;--line:#cdd4d2;--muted:#627177}
+    *{box-sizing:border-box} body{margin:0;background:var(--ink);color:var(--ink);font-family:"DM Sans",sans-serif}
+    button,input,textarea{font:inherit} button{cursor:pointer}
+    .app{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;background:var(--cream)}
+    header{min-height:86px;background:var(--ink);color:white;display:flex;flex-wrap:wrap;align-items:center;gap:12px 28px;padding:14px 30px;border-bottom:7px solid var(--yellow)}
+    .brand{font-family:"Archivo Black";font-size:24px;letter-spacing:-1px;min-width:0}.brand b{color:var(--yellow)}
+    .header-rule{height:34px;width:1px;background:#ffffff35}.dek{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:#d6e0e2}
+    .stepper{margin-left:auto;display:flex;flex-wrap:wrap;gap:8px}.step{padding:8px 12px;border:1px solid #ffffff35;color:#aebcc0;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase}.step.active{background:var(--yellow);border-color:var(--yellow);color:var(--ink)}
+    main{padding:20px 26px;display:grid;grid-template-columns:255px minmax(0,1fr) 245px;gap:18px;max-width:1800px;width:100%;margin:auto}
+    .panel{background:var(--paper);border:1px solid #bdc7c5;box-shadow:5px 5px 0 #09171e10}.panel-title{display:flex;align-items:center;justify-content:space-between;padding:14px 15px 11px;border-bottom:1px solid var(--line);font-family:"Archivo Black";font-size:13px;text-transform:uppercase}.num{color:var(--red);font-size:11px}
+    .setup,.controls{align-self:stretch}.panel-body{padding:14px}.field{margin-bottom:12px}.field label{display:block;margin-bottom:5px;font-size:9px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--muted)}
+    .field input,.field textarea{width:100%;border:1px solid var(--line);background:white;padding:9px 10px;color:var(--ink);outline:none}.field textarea{height:58px;resize:none}.field input:focus,.field textarea:focus{border-color:var(--blue);box-shadow:0 0 0 2px #25adcb22}
+    .lengths{display:grid;grid-template-columns:repeat(4,1fr);gap:5px}.length{border:1px solid var(--line);background:white;padding:8px 0;font-weight:800}.length.active{background:var(--ink);color:white;border-color:var(--ink)}
+    .workspace{display:flex;flex-direction:column;min-width:0}.workspace-head{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:end;gap:6px 12px;margin:2px 0 12px}.workspace-head h1{font-family:"Archivo Black";font-size:25px;letter-spacing:-1px;margin:0}.workspace-head p{font-size:11px;margin:0;color:var(--muted)}
+    .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,112px),1fr));gap:8px;flex:1;min-height:382px}
+    .card{background:white;border:1px solid var(--ink);display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr auto;min-width:0;overflow-wrap:anywhere}.card:hover{outline:1px solid var(--ink);outline-offset:-2px}
+    .card-head{background:var(--ink);color:white;padding:9px 9px 8px;min-height:54px}.card.type .card-head{background:var(--yellow);color:var(--ink)}.card.diagram .card-head{background:var(--blue);color:var(--ink)}
+    .card-no{font-size:9px;font-weight:800;opacity:.7}.card-role{font-family:"Archivo Black";font-size:13px;line-height:1.05;margin-top:2px;text-transform:uppercase}
+    .card-body{padding:10px;display:flex;flex-direction:column;gap:8px}.media{aspect-ratio:4/3;border:1px dashed #8c999c;background:linear-gradient(135deg,transparent 49.4%,#c8d0d0 50%,transparent 50.6%),linear-gradient(45deg,transparent 49.4%,#c8d0d0 50%,transparent 50.6%);display:grid;place-items:center;text-align:center;font-size:8px;font-weight:800;letter-spacing:.08em;color:var(--muted)}
+    .cards.short .media{max-height:180px}
+    .card.type .media,.card.diagram .media{background:#f5f3ea;aspect-ratio:4/2.1}.card textarea{width:100%;min-width:0;border:0;border-top:1px solid var(--line);padding:8px 0 0;min-height:72px;resize:none;outline:none;font-size:11px;line-height:1.35}.card textarea:focus{border-top-color:var(--blue)}
+    .card-foot{padding:7px 9px;border-top:1px solid var(--line);font-size:8px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;flex-wrap:wrap;justify-content:space-between;gap:2px 6px}
+    .rhythm{margin-top:10px;background:var(--yellow);padding:10px 14px;display:flex;flex-wrap:wrap;align-items:center;gap:4px 16px}.rhythm b{font-size:9px;letter-spacing:.12em}.rhythm span{font-family:"Archivo Black";font-size:15px;letter-spacing:.06em;overflow-wrap:anywhere}
+    .control-row{margin-bottom:15px}.control-row h3{font-size:9px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 7px}.swatches{display:flex;flex-wrap:wrap;gap:6px}.swatch{width:28px;height:28px;border:1px solid #0002}.decision{display:flex;gap:7px;margin-bottom:7px}.decision i{font-style:normal;font-size:9px;background:var(--ink);color:white;display:grid;place-items:center;flex:0 0 23px}.decision input{flex:1;min-width:0;border:0;border-bottom:1px solid var(--line);padding:5px;background:transparent}
+    .check{display:flex;gap:8px;align-items:flex-start;margin:8px 0;font-size:10px;line-height:1.3}.check input{accent-color:var(--red)}
+    footer{min-height:62px;background:var(--paper);border-top:1px solid var(--line);display:flex;flex-wrap:wrap;align-items:center;padding:10px 28px;gap:12px}.status{font-size:10px;color:var(--muted);margin-right:auto}.status strong{color:var(--ink)}
+    .btn{border:1px solid var(--ink);background:white;padding:9px 14px;font-size:10px;font-weight:800;letter-spacing:.08em;text-transform:uppercase}.btn.primary{background:var(--red);color:white;border-color:var(--red)}.btn:hover{transform:translateY(-1px)}
+    @media screen and (max-width:1250px){main{grid-template-columns:220px minmax(0,1fr) 210px;padding:16px;gap:12px}.card-role{font-size:11px}.card-head{padding:8px 7px}}
+    @media screen and (max-width:960px){main{grid-template-columns:minmax(0,1fr)}.cards{min-height:0}}
+    @media screen and (max-width:600px){header,footer{padding-inline:16px}.header-rule{display:none}.stepper{margin-left:0}.status{flex-basis:100%}}
+    @media print{.app{display:block;background:white}.stepper,footer{display:none}header{min-height:64px}main{display:block;padding:12px}.workspace{margin-block:12px}.cards{min-height:0}.card{break-inside:avoid}.card textarea,.field input,.field textarea,.decision input{color:#111}.panel{box-shadow:none}}
+  </style>
+</head>
+<body>
+<div class="app">
+  <header><div class="brand">CAROUSEL <b>STORY PLANNER</b></div><div class="header-rule"></div><div class="dek">Carousel planning system · one narrative job per page</div><nav class="stepper"><span class="step active">01 Brief</span><span class="step">02 Map</span><span class="step">03 QA</span><span class="step">04 Build</span></nav></header>
+  <main>
+    <aside class="panel setup"><div class="panel-title"><span>Project setup</span><span class="num">01</span></div><div class="panel-body">
+      <div class="field"><label>Project / campaign</label><input data-save placeholder="Name this carousel"></div>
+      <div class="field"><label>Business goal</label><textarea data-save placeholder="What should this content accomplish?"></textarea></div>
+      <div class="field"><label>Audience</label><input data-save placeholder="Who needs this?"></div>
+      <div class="field"><label>Audience need</label><textarea data-save placeholder="What tension or need are we addressing?"></textarea></div>
+      <div class="field"><label>Desired response / CTA</label><input data-save placeholder="What happens next?"></div>
+      <div class="field"><label>Carousel length</label><div class="lengths" role="group" aria-label="Carousel length">
+          <button class="length" type="button" data-length="1" aria-pressed="false">1</button>
+          <button class="length" type="button" data-length="2" aria-pressed="false">2</button>
+          <button class="length" type="button" data-length="3" aria-pressed="false">3</button>
+          <button class="length" type="button" data-length="4" aria-pressed="false">4</button>
+          <button class="length" type="button" data-length="5" aria-pressed="false">5</button>
+          <button class="length" type="button" data-length="6" aria-pressed="true">6</button>
+          <button class="length" type="button" data-length="7" aria-pressed="false">7</button>
+        </div></div>
+    </div></aside>
+    <section class="workspace"><div class="workspace-head"><div><h1>MAP THE STORY BEFORE THE DESIGN.</h1><p>Write the job of each page. Confirm the rhythm. Then move into Canva.</p></div><div class="num">02 / STORY SEQUENCE</div></div><div class="cards" id="cards"></div><div class="rhythm"><b>MEDIA RHYTHM</b><span id="rhythm"></span></div></section>
+    <aside class="panel controls"><div class="panel-title"><span>Creative controls</span><span class="num">03</span></div><div class="panel-body">
+      <div class="control-row"><h3>Brand color roles</h3><div class="swatches"><i class="swatch" style="background:#09171e"></i><i class="swatch" style="background:#db3a34"></i><i class="swatch" style="background:#f9c611"></i><i class="swatch" style="background:#25adcb"></i><i class="swatch" style="background:#f4edda"></i></div></div>
+      <div class="control-row"><h3>Key creative decisions</h3><div class="decision"><i>01</i><input data-save placeholder="Primary visual choice"></div><div class="decision"><i>02</i><input data-save placeholder="Copy constraint"></div><div class="decision"><i>03</i><input data-save placeholder="Production note"></div></div>
+      <div class="control-row"><h3>Preflight QA</h3><label class="check"><input type="checkbox" data-save>One clear narrative job per page</label><label class="check"><input type="checkbox" data-save>Approved images only</label><label class="check"><input type="checkbox" data-save>Claims and quotes sourced</label><label class="check"><input type="checkbox" data-save>Image / type rhythm feels intentional</label><label class="check"><input type="checkbox" data-save>CTA matches the business goal</label><label class="check"><input type="checkbox" data-save>Logo remains a placeholder</label></div>
+    </div></aside>
+  </main>
+  <footer><div class="status"><strong>AUTO-SAVED LOCALLY</strong> · Brief → map → rhythm → QA → duplicate Canva master</div><button class="btn" id="reset">Reset</button><button class="btn" id="print">Export PDF</button><button class="btn primary" id="copy">Copy production brief</button></footer>
+</div>
+<script>
+const maps={
+1:[['Key Message + CTA','CTA','Lead with the main message. End with one clear action.']],
+2:[['Hook','Photo','Name the problem or promise in one line.'],
+   ['Takeaway + CTA','CTA','Deliver the takeaway and say what to do next.']],
+3:[['Hook','Photo','Open with a question, tension, or bold claim.'],
+   ['Insight','Type','Give one useful answer, example, or proof point.'],
+   ['Response','CTA','Turn the insight into one clear next step.']],
+4:[['Hook','Photo'],['Tension','Type'],['Shift','Photo'],['Response','CTA']],
+5:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Response','CTA']],
+6:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Proof','Photo'],['Response','CTA']],
+7:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Proof','Photo'],['Takeaway','Type'],['Response','CTA']]
+};
+const lengthButtons = document.querySelectorAll('.length');
+const cards = document.querySelector('#cards');
+const rhythm = document.querySelector('#rhythm');
+const formats = {
+  Photo: {kind: 'photo', rhythm: 'P', preview: 'REPLACE WITH<br>APPROVED PHOTO'},
+  Type: {kind: 'type', rhythm: 'T', preview: 'TYPE-LED<br>MESSAGE'},
+  'Type / Diagram': {kind: 'diagram', rhythm: 'T/D', preview: 'TYPE OR NATIVE<br>DIAGRAM'},
+  CTA: {kind: 'type', rhythm: 'CTA', preview: 'TYPE-LED<br>MESSAGE'}
+};
+const savedLength = Number(localStorage.getItem('bnm-length'));
+let length = Object.hasOwn(maps, savedLength) ? savedLength : 6;
+
+function render() {
+  const slides = maps[length];
+  lengthButtons.forEach(button => {
+    const selected = Number(button.dataset.length) === length;
+    button.classList.toggle('active', selected);
+    button.setAttribute('aria-pressed', selected);
+  });
+  cards.classList.toggle('short', length <= 3);
+  cards.innerHTML = slides.map(([role, format, prompt = 'Headline or page note'], index) => {
+    const page = index + 1;
+    const {kind, preview} = formats[format];
+    return `<article class="card ${kind}">
+      <div class="card-head">
+        <div class="card-no">${String(page).padStart(2, '0')} / ${String(length).padStart(2, '0')}</div>
+        <div class="card-role">${role}</div>
+      </div>
+      <div class="card-body">
+        <div class="media">${preview}</div>
+        <textarea data-card="${index}" aria-label="Page ${page} notes" placeholder="${prompt}"></textarea>
+      </div>
+      <div class="card-foot"><span>${format}</span><span>Page ${page}</span></div>
+    </article>`;
+  }).join('');
+  rhythm.textContent = slides.map(([, format]) => formats[format].rhythm).join('  →  ');
+  cards.querySelectorAll('textarea').forEach(textarea => {
+    const key = `bnm-card-${length}-${textarea.dataset.card}`;
+    textarea.value = localStorage.getItem(key) || '';
+    textarea.oninput = () => localStorage.setItem(key, textarea.value);
+  });
+}
+
+lengthButtons.forEach(button => {
+  button.onclick = () => {
+    length = Number(button.dataset.length);
+    localStorage.setItem('bnm-length', length);
+    render();
+  };
+});
+document.querySelectorAll('[data-save]').forEach((el,i)=>{let k='bnm-field-'+i;if(el.type==='checkbox')el.checked=localStorage.getItem(k)==='1';else el.value=localStorage.getItem(k)||'';el.oninput=()=>localStorage.setItem(k,el.type==='checkbox'?(el.checked?'1':'0'):el.value)});
+document.querySelector('#print').onclick=()=>window.print();document.querySelector('#reset').onclick=()=>{if(confirm('Clear the current local worksheet?')){localStorage.clear();location.reload()}};
+document.querySelector('#copy').onclick=async()=>{let fields=[...document.querySelectorAll('.setup input,.setup textarea')].map(x=>x.value||'—');let pages=[...cards.querySelectorAll('.card')].map((c,i)=>`${i+1}. ${c.querySelector('.card-role').textContent} [${c.querySelector('.card-foot span').textContent}]\n${c.querySelector('textarea').value||'—'}`).join('\n\n');let brief=`CAROUSEL PRODUCTION BRIEF\n\nProject: ${fields[0]}\nGoal: ${fields[1]}\nAudience: ${fields[2]}\nNeed: ${fields[3]}\nCTA: ${fields[4]}\nLength: ${length} ${length === 1 ? "page" : "pages"}\n\n${pages}`;await navigator.clipboard.writeText(brief);let b=document.querySelector('#copy');b.textContent='Copied';setTimeout(()=>b.textContent='Copy production brief',1400)};render();
+</script>
+</body>
+</html>
