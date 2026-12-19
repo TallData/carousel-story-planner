@@ -40,7 +40,14 @@
     @media screen and (max-width:960px){main{grid-template-columns:minmax(0,1fr)}.cards{min-height:0}}
     @media screen and (max-width:600px){header,footer{padding-inline:16px}.header-rule{display:none}.stepper{margin-left:0}.status{flex-basis:100%}}
     @media print{.app{display:block;background:white}.stepper,footer{display:none}header{min-height:64px}main{display:block;padding:12px}.workspace{margin-block:12px}.cards{min-height:0}.card{break-inside:avoid}.card textarea,.field input,.field textarea,.decision input{color:#111}.panel{box-shadow:none}}
-  </style>
+  dialog{width:min(540px,94vw);color:var(--ink);border:1px solid;padding:22px}
+dialog::backdrop{background:#09171e99}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:45vh;overflow:auto}
+.card textarea:focus,.field textarea:focus{outline:2px solid var(--ink)}
+@media screen{.workspace .cards{grid-template-columns:repeat(auto-fit,minmax(min(100%,185px),1fr))}
+.card textarea{resize:vertical;font-size:13px}}
+@media print{.card textarea,.field textarea{field-sizing:content;height:auto;overflow:visible}}
+</style>
 </head>
 <body>
 <div class="app">
@@ -62,28 +69,61 @@
           <button class="length" type="button" data-length="7" aria-pressed="false">7</button>
         </div></div>
     </div></aside>
-    <section class="workspace"><div class="workspace-head"><div><h1>MAP THE STORY BEFORE THE DESIGN.</h1><p>Write the job of each page. Confirm the rhythm. Then move into Canva.</p></div><div class="num">02 / STORY SEQUENCE</div></div><div class="cards" id="cards"></div><div class="rhythm"><b>MEDIA RHYTHM</b><span id="rhythm"></span></div></section>
+    <section class="workspace"><div class="workspace-head"><div><h1>MAP THE STORY BEFORE THE DESIGN.</h1><p>Write the job of each page. Import a brief or draft your own. Review each slide before design.</p></div><div class="num">02 / STORY SEQUENCE</div></div><div class="cards" id="cards"></div><div class="rhythm"><b>MEDIA RHYTHM</b><span id="rhythm"></span></div></section>
     <aside class="panel controls"><div class="panel-title"><span>Creative controls</span><span class="num">03</span></div><div class="panel-body">
       <div class="control-row"><h3>Brand color roles</h3><div class="swatches"><i class="swatch" style="background:#09171e"></i><i class="swatch" style="background:#db3a34"></i><i class="swatch" style="background:#f9c611"></i><i class="swatch" style="background:#25adcb"></i><i class="swatch" style="background:#f4edda"></i></div></div>
       <div class="control-row"><h3>Key creative decisions</h3><div class="decision"><i>01</i><input data-save placeholder="Primary visual choice"></div><div class="decision"><i>02</i><input data-save placeholder="Copy constraint"></div><div class="decision"><i>03</i><input data-save placeholder="Production note"></div></div>
       <div class="control-row"><h3>Preflight QA</h3><label class="check"><input type="checkbox" data-save>One clear narrative job per page</label><label class="check"><input type="checkbox" data-save>Approved images only</label><label class="check"><input type="checkbox" data-save>Claims and quotes sourced</label><label class="check"><input type="checkbox" data-save>Image / type rhythm feels intentional</label><label class="check"><input type="checkbox" data-save>CTA matches the business goal</label><label class="check"><input type="checkbox" data-save>Logo remains a placeholder</label></div>
+    <div class="field"><label for="review">Open review items</label><textarea id="review" data-save></textarea></div>
     </div></aside>
   </main>
-  <footer><div class="status"><strong>AUTO-SAVED LOCALLY</strong> · Brief → map → rhythm → QA → duplicate Canva master</div><button class="btn" id="reset">Reset</button><button class="btn" id="print">Export PDF</button><button class="btn primary" id="copy">Copy production brief</button></footer>
+  <footer><input type="file" id="file" accept=".json,application/json" hidden>
+<button class="btn" id="import">Import JSON</button><button class="btn" id="download">Download JSON</button><div class="status"><strong>AUTO-SAVED LOCALLY</strong> · Draft stays on this device</div><button class="btn" id="reset">Reset</button><button class="btn" id="print">Export PDF</button><button class="btn primary" id="copy">Copy production brief</button></footer>
 </div>
+<dialog id="preview" aria-labelledby="heading"><h2 id="heading">Review incoming brief</h2>
+<pre></pre><p>Replace this campaign and all saved slide lengths? Human checks will reopen.</p>
+<form method="dialog"><button class="btn" autofocus>Cancel</button> <button class="btn primary" id="replace">Replace draft</button></form></dialog>
 <script>
-const maps={
-1:[['Key Message + CTA','CTA','Lead with the main message. End with one clear action.']],
-2:[['Hook','Photo','Name the problem or promise in one line.'],
-   ['Takeaway + CTA','CTA','Deliver the takeaway and say what to do next.']],
-3:[['Hook','Photo','Open with a question, tension, or bold claim.'],
-   ['Insight','Type','Give one useful answer, example, or proof point.'],
-   ['Response','CTA','Turn the insight into one clear next step.']],
-4:[['Hook','Photo'],['Tension','Type'],['Shift','Photo'],['Response','CTA']],
-5:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Response','CTA']],
-6:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Proof','Photo'],['Response','CTA']],
-7:[['Hook','Photo'],['Context','Type'],['Tension','Photo'],['Shift','Type / Diagram'],['Proof','Photo'],['Takeaway','Type'],['Response','CTA']]
-};
+// BEGIN SKILL
+const maps = {"1":[["Key Message + CTA","CTA","Lead with the main message. End with one clear action."]],"2":[["Hook","Photo","Name the problem or promise in one line."],["Takeaway + CTA","CTA","Deliver the takeaway and say what to do next."]],"3":[["Hook","Photo","Open with a question, tension, or bold claim."],["Insight","Type","Give one useful answer, example, or proof point."],["Response","CTA","Turn the insight into one clear next step."]],"4":[["Hook","Photo"],["Tension","Type"],["Shift","Photo"],["Response","CTA"]],"5":[["Hook","Photo"],["Context","Type"],["Tension","Photo"],["Shift","Type / Diagram"],["Response","CTA"]],"6":[["Hook","Photo"],["Context","Type"],["Tension","Photo"],["Shift","Type / Diagram"],["Proof","Photo"],["Response","CTA"]],"7":[["Hook","Photo"],["Context","Type"],["Tension","Photo"],["Shift","Type / Diagram"],["Proof","Photo"],["Takeaway","Type"],["Response","CTA"]]}
+const schema = {"$schema":"https://json-schema.org/draft/2020-12/schema","type":"object","additionalProperties":false,"required":["version","project","goal","audience","need","cta","decisions","checks","review","slides"],"properties":{"version":{"const":1},"project":{"type":"string","pattern":"^[^\\r\\n]*$"},"goal":{"type":"string"},"audience":{"type":"string","pattern":"^[^\\r\\n]*$"},"need":{"type":"string"},"cta":{"type":"string","pattern":"^[^\\r\\n]*$"},"decisions":{"type":"array","items":{"type":"string","pattern":"^[^\\r\\n]*$"},"minItems":3,"maxItems":3},"checks":{"type":"array","items":{"type":"boolean"},"minItems":6,"maxItems":6},"review":{"type":"string"},"slides":{"type":"array","items":{"type":"object","additionalProperties":false,"required":["role","format","copy","visual","source"],"properties":{"role":{"type":"string","pattern":"^[^\\r\\n]*$"},"format":{"type":"string","pattern":"^[^\\r\\n]*$"},"copy":{"type":"string"},"visual":{"type":"string"},"source":{"type":"string"}}},"minItems":1,"maxItems":7}}}
+function validate(brief, schema, maps) {
+  function check(value, rule, path) {
+    const fail = () => { throw new Error('Invalid or missing ' + path) }
+    if ('const' in rule) {
+      if (value !== rule.const) fail()
+    } else if (rule.type === 'array') {
+      if (!Array.isArray(value) || value.length < rule.minItems || value.length > rule.maxItems) fail()
+      value.forEach((item, i) => check(item, rule.items, path + '[' + i + ']'))
+    } else if (rule.type === 'object') {
+      if (!value || typeof value !== 'object' || Array.isArray(value)) fail()
+      if (Object.keys(value).some(key => !Object.hasOwn(rule.properties, key))) fail()
+      for (const key of rule.required) check(value[key], rule.properties[key], path + '.' + key)
+    } else if (typeof value !== rule.type || (rule.pattern && !new RegExp(rule.pattern).test(value))) fail()
+  }
+  check(brief, schema, 'brief')
+  brief.slides.forEach(({role, format}, i) => {
+    const expected = maps[brief.slides.length][i]
+    if (role !== expected[0] || format !== expected[1]) throw new Error('Check role and format on slide ' + (i + 1))
+  })
+}
+// END SKILL
+const $ = selector => document.querySelector(selector)
+const statusLine = $('.status')
+const memory = new Map()
+function read(key) {
+  if (memory.has(key)) return memory.get(key)
+  try { return localStorage.getItem(key) }
+  catch { storageWarning(); return null }
+}
+function storageWarning() {
+  statusLine.textContent = 'Storage unavailable • Download JSON before leaving'
+}
+function save(key, value) {
+  memory.set(key, value)
+  try { localStorage.setItem(key, value) }
+  catch { storageWarning() }
+}
 const lengthButtons = document.querySelectorAll('.length');
 const cards = document.querySelector('#cards');
 const rhythm = document.querySelector('#rhythm');
@@ -93,7 +133,7 @@ const formats = {
   'Type / Diagram': {kind: 'diagram', rhythm: 'T/D', preview: 'TYPE OR NATIVE<br>DIAGRAM'},
   CTA: {kind: 'type', rhythm: 'CTA', preview: 'TYPE-LED<br>MESSAGE'}
 };
-const savedLength = Number(localStorage.getItem('bnm-length'));
+const savedLength = Number(read('bnm-length'));
 let length = Object.hasOwn(maps, savedLength) ? savedLength : 6;
 
 function render() {
@@ -115,6 +155,8 @@ function render() {
       <div class="card-body">
         <div class="media">${preview}</div>
         <textarea data-card="${index}" aria-label="Page ${page} notes" placeholder="${prompt}"></textarea>
+        <textarea data-card="${index}-visual" aria-label="Page ${page} visual" placeholder="Visual direction"></textarea>
+        <textarea data-card="${index}-source" aria-label="Page ${page} source" placeholder="Source or reference"></textarea>
       </div>
       <div class="card-foot"><span>${format}</span><span>Page ${page}</span></div>
     </article>`;
@@ -122,21 +164,124 @@ function render() {
   rhythm.textContent = slides.map(([, format]) => formats[format].rhythm).join('  →  ');
   cards.querySelectorAll('textarea').forEach(textarea => {
     const key = `bnm-card-${length}-${textarea.dataset.card}`;
-    textarea.value = localStorage.getItem(key) || '';
-    textarea.oninput = () => localStorage.setItem(key, textarea.value);
+    textarea.value = read(key) || '';
+    textarea.oninput = () => { save(key, textarea.value); clearChecks() }
   });
 }
 
 lengthButtons.forEach(button => {
   button.onclick = () => {
+    if (length !== Number(button.dataset.length)) clearChecks()
     length = Number(button.dataset.length);
-    localStorage.setItem('bnm-length', length);
+    save('bnm-length', length);
     render();
   };
 });
-document.querySelectorAll('[data-save]').forEach((el,i)=>{let k='bnm-field-'+i;if(el.type==='checkbox')el.checked=localStorage.getItem(k)==='1';else el.value=localStorage.getItem(k)||'';el.oninput=()=>localStorage.setItem(k,el.type==='checkbox'?(el.checked?'1':'0'):el.value)});
-document.querySelector('#print').onclick=()=>window.print();document.querySelector('#reset').onclick=()=>{if(confirm('Clear the current local worksheet?')){localStorage.clear();location.reload()}};
-document.querySelector('#copy').onclick=async()=>{let fields=[...document.querySelectorAll('.setup input,.setup textarea')].map(x=>x.value||'—');let pages=[...cards.querySelectorAll('.card')].map((c,i)=>`${i+1}. ${c.querySelector('.card-role').textContent} [${c.querySelector('.card-foot span').textContent}]\n${c.querySelector('textarea').value||'—'}`).join('\n\n');let brief=`CAROUSEL PRODUCTION BRIEF\n\nProject: ${fields[0]}\nGoal: ${fields[1]}\nAudience: ${fields[2]}\nNeed: ${fields[3]}\nCTA: ${fields[4]}\nLength: ${length} ${length === 1 ? "page" : "pages"}\n\n${pages}`;await navigator.clipboard.writeText(brief);let b=document.querySelector('#copy');b.textContent='Copied';setTimeout(()=>b.textContent='Copy production brief',1400)};render();
+const fields = [...document.querySelectorAll('[data-save]')]
+const checks = fields.filter(el => el.type === 'checkbox')
+function clearChecks() {
+  checks.forEach(el => {
+    if (el.checked) {
+      el.checked = false
+      save('bnm-field-' + fields.indexOf(el), '0')
+    }
+  })
+}
+fields.forEach((el, i) => {
+  const key = 'bnm-field-' + i
+  if (el.type === 'checkbox') el.checked = read(key) === '1'
+  else el.value = read(key) || ''
+  el.oninput = () => {
+    if (el.type !== 'checkbox') clearChecks()
+    save(key, el.type === 'checkbox' ? Number(el.checked).toString() : el.value)
+  }
+})
+function current() {
+  const [project,goal,audience,need,cta] = fields.map(el => el.value)
+  const slides = [...cards.children].map((card,i) => {
+    const [role,format] = maps[length][i]
+    const [copy,visual,source] = [...card.querySelectorAll('textarea')].map(el => el.value)
+    return {role,format,copy,visual,source}
+  })
+  return {version:1,project,goal,audience,need,cta,slides,
+    decisions:fields.slice(5,8).map(el => el.value),
+    checks:checks.map(el => el.checked),review:$('#review').value}
+}
+function describe(b) {
+  return [
+    b.project || 'Untitled carousel', 'Goal: '+b.goal, 'Audience: '+b.audience,
+    'Need: '+b.need, 'CTA: '+b.cta, 'Slides: '+b.slides.length,
+    ...b.slides.map((s,i) => '\n'+(i+1)+'. '+s.role+' ['+s.format+']\n'+s.copy+
+      '\nVisual: '+s.visual+'\nSource: '+s.source),
+    '\nCreative decisions', ...b.decisions, 'Review: '+b.review,
+    ...checks.map((el,i) => (b.checks[i] ? '[x] ' : '[ ] ')+el.parentElement.textContent)
+  ].join('\n')
+}
+function reset() {
+  memory.clear()
+  try {
+    for (const key of Object.keys(localStorage)) {
+      if (/^bnm-(length|field-\d+|card-\d+-\d+(-(visual|source))?)$/.test(key)) localStorage.removeItem(key)
+    }
+  } catch { storageWarning() }
+  fields.forEach(el => {
+    if (el.type === 'checkbox') el.checked = false
+    else el.value = ''
+  })
+}
+$('#reset').onclick = () => {
+  if (!confirm('Clear this campaign and all saved slide lengths?')) return
+  reset()
+  length = 6
+  render()
+}
+$('#import').onclick = () => $('#file').click()
+$('#file').onchange = async event => {
+  const file = event.target.files[0]
+  event.target.value = ''
+  if (!file) return
+  try {
+    const draft = JSON.parse(await file.text())
+    validate(draft,schema,maps)
+    draft.checks.fill(false)
+    $('#preview pre').textContent = describe(draft)
+    $('#replace').onclick = () => {
+      reset()
+      length = draft.slides.length
+      save('bnm-length', String(length))
+      const values = [draft.project,draft.goal,draft.audience,draft.need,draft.cta,...draft.decisions,...draft.checks,draft.review]
+      fields.forEach((el,i) => {
+        if (el.type !== 'checkbox') el.value = values[i]
+        el.oninput()
+      })
+      draft.slides.forEach((slide,i) => {
+        const key = 'bnm-card-'+length+'-'+i
+        save(key,slide.copy)
+        save(key+'-visual',slide.visual)
+        save(key+'-source',slide.source)
+      })
+      render()
+    }
+    $('#preview').showModal()
+  } catch (error) { alert('Cannot import brief. '+error.message) }
+}
+$('#download').onclick = () => {
+  const link = document.createElement('a')
+  link.href = URL.createObjectURL(new Blob([JSON.stringify(current(),null,2)],{type:'application/json'}))
+  link.download = 'carousel-brief.json'
+  link.click()
+  setTimeout(() => URL.revokeObjectURL(link.href),10000)
+}
+$('#print').onclick = () => window.print()
+$('#copy').onclick = async () => {
+  const text = describe(current())
+  try {
+    await navigator.clipboard.writeText(text)
+    $('#copy').textContent = 'Copied'
+    setTimeout(() => $('#copy').textContent = 'Copy production brief',1400)
+  } catch { prompt('Copy this brief manually',text) }
+}
+render()
 </script>
 </body>
 </html>

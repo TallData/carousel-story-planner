@@ -2,7 +2,33 @@
 
 Plan a social carousel in 1–7 slides, from hook to call to action. Use Beyond Normal Media’s browser worksheet to map each slide’s purpose, draft copy, choose visuals, and hand your designer a production brief by clipboard or PDF.
 
-[Run locally](#run-locally) · [Explore the proposed agent skill and app roadmap](ROADMAP.md)
+## Install the agent skill
+
+Copy the complete [carousel-story-planner folder](skills/carousel-story-planner) to `~/.agents/skills/carousel-story-planner` for Codex, or to the skills directory of a compatible Agent Skills host. Start a fresh session. The host supplies the AI. No API key goes into the worksheet.
+
+> Use $carousel-story-planner to create a three-slide Instagram carousel for nearby brunch hosts. We offer two pastry boxes for Saturday pickup. Preorders close Thursday via our bio link. Include brief.json.
+
+Ask for a revision such as “Move the deadline to Wednesday and preserve the visuals.” Check that the closing slide and campaign CTA agree. For an FAQ, try “Explain what to bring to a first design consultation.” For a customer story without evidence, expect a request for facts or a flagged placeholder.
+
+## Edit a brief
+
+Open the local worksheet and select **Import JSON**. Try the [bakery example](skills/carousel-story-planner/references/bakery.json) or save the agent's JSON block as a .json file. Preview the brief before replacing your campaign. Download your existing draft first. Import replaces all saved lengths and reopens human review checks.
+
+Edit copy, visuals, sources and open questions. Changing length switches to separate slide notes for that length. **Download JSON** saves the active sequence and review status. Attach that file to a later agent session for another revision. Only share material you are comfortable sending to your agent provider.
+
+## Development checks
+
+Run from the repository root with Node 18+ and, for the browser test, Python Playwright and Chromium installed.
+
+```sh
+node skills/carousel-story-planner/scripts/validate.cjs skills/carousel-story-planner/references/bakery.json
+node sync.cjs --check
+python tests/worksheet.py
+```
+
+After changing the skill maps, schema or validator, run `node sync.cjs` and commit the updated index.html. The validator also enforces the role and format sequence for each length.
+
+[Run locally](#run-locally) · [Read the original development roadmap](ROADMAP.md)
 
 [Open the hosted worksheet](https://bnm-story-map-copy.beyond-norma-4691.chatgpt.site) (Beyond Normal Media workspace access required).
 
