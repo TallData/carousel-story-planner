@@ -15,3 +15,11 @@ description: Plan or revise a social media carousel for LinkedIn, Instagram or o
 ## File contract
 
 Follow references/bakery.json and references/brief.schema.json. Copy roles and formats verbatim. Use single lines for project, audience, cta and the three decisions (primary visual, copy constraint, production note). Use an empty string for unknown optional text. Use six false values for checks. Put each unresolved item on a separate line in review. For file output with Node available, run `node scripts/validate.cjs /path/to/brief.json` from this skill directory and correct any errors before delivery. Otherwise check manually against the example. Never publish or send the brief as part of planning.
+
+## Campaign and production handoff
+
+Read references/templates.json when choosing an approach. Each entry gives a suggested length and editorial direction. Store the chosen label in the optional template field. Respect a supplied length and preserve existing metadata during revisions. Do not add fields to a narrowly scoped copy edit.
+
+Use optional voice for tone, audience vocabulary and words to avoid. Use guidelines for visual constraints, approved typography, palette, logo usage and crop. Apply these instructions to every slide. If no profile is supplied, use plain language, concrete examples and a conversational question. Do not imply that defaults are approved brand rules.
+
+Keep evidence in source. For a supplied production file, put its reference or URL and timecode in asset. Never invent paths. Use clearance Pending for unverified imagery, Restricted for known limitations or No asset for purely typographic slides. Never grant Cleared. Preserve documented restrictions, flag asset changes for review and ask a human to verify rights. Keep unresolved dates and destinations in review even if the checklist was completed.

@@ -16,6 +16,18 @@ Open the local worksheet and select **Import JSON**. Try the [bakery example](sk
 
 Edit copy, visuals, sources and open questions. Changing length switches to separate slide notes for that length. **Download JSON** saves the active sequence and review status. Attach that file to a later agent session for another revision. Only share material you are comfortable sending to your agent provider.
 
+## Internal beta workflow
+
+- **Choose a campaign.** Lead generation, podcast promotion, thought leadership and client story each suggest a structure. Selecting a template sets the length only when the active sequence is blank. Add voice examples and visual constraints before handing a draft to an agent.
+- **Compare revisions.** Import shows current and incoming values. Cancel keeps your draft. Replacing resets all six checks and changes Cleared assets to Pending. Save a JSON backup first. Optional template, voice, guidelines, asset and clearance fields extend version 1. Use this worksheet for extended briefs because older validators reject extra keys.
+- **Check rights.** Put evidence in Source and the production reference or timecode in Asset. Replacing the reference reopens clearance. Choose No asset for a text-only treatment. Never put credentials in links. The checklist records human review and cannot establish legal permission.
+- **Review changes.** Editing the brief clears previous checks. If another tab writes to the same draft, the older view pauses autosave. Download that view before reloading. Use one editing tab at a time.
+- **Prepare Canva copy.** Resolve review items, fill campaign fields, copy and visual direction, clear referenced assets and photo slides, then complete the checklist. Canva CSV produces one row per slide with Page and Copy only. In Canva Bulk Create, upload the CSV and map Copy to a text element on a single-page template. Review line breaks, any protective apostrophe before a formula-like value, and image placement manually. The worksheet never uploads data to Canva.
+
+### Check skill activation
+
+Start a new Codex session after installation. Confirm carousel-story-planner appears in the skill list. Without naming the skill, ask “Plan a three-slide Instagram carousel for our Saturday pastry boxes. Local hosts can preorder via the bio link by Thursday. Return editable worksheet JSON.” Verify the session actually selected the skill by inspecting its skill activity or a read of SKILL.md. Validate the saved file with the command below, substituting its path for the bakery example. Discovery and valid JSON alone do not demonstrate automatic activation.
+
 ## Development checks
 
 Run from the repository root with Node 18+ and, for the browser test, Python Playwright and Chromium installed.

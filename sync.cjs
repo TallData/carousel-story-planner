@@ -4,6 +4,7 @@ const base = './skills/carousel-story-planner/'
 const source = fs.readFileSync('index.html','utf8')
 const generated = [
   'const maps = ' + JSON.stringify(require(base + 'references/maps.json')),
+  'const templates = ' + JSON.stringify(require(base + 'references/templates.json')),
   'const schema = ' + JSON.stringify(require(base + 'references/brief.schema.json')),
   require(base + 'scripts/validate.cjs').toString()
 ].join('\n')

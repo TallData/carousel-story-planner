@@ -85,11 +85,38 @@
           },
           "source": {
             "type": "string"
+          },
+          "asset": {
+            "type": "string"
+          },
+          "clearance": {
+            "type": "string",
+            "enum": [
+              "Pending",
+              "Cleared",
+              "Restricted",
+              "No asset"
+            ]
           }
         }
       },
       "minItems": 1,
       "maxItems": 7
+    },
+    "template": {
+      "type": "string",
+      "enum": [
+        "Lead generation",
+        "Podcast promotion",
+        "Thought leadership",
+        "Client story"
+      ]
+    },
+    "voice": {
+      "type": "string"
+    },
+    "guidelines": {
+      "type": "string"
     }
   }
 }

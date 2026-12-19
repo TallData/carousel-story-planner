@@ -42,13 +42,56 @@ with sync_playwright() as driver:
     assert download() == brief and alerts
     for size, sequence in maps.items():
         page.click(f'[data-length="{size}"]')
-        assert [[s['role'],s['format']] for s in download()['slides']] == [s[:2] for s in sequence]
+        assert [[s['role'],s['format']] for s in page.evaluate('current().slides')] == [s[:2] for s in sequence]
     page.set_viewport_size(dict(width=375, height=800))
     assert page.evaluate('document.documentElement.scrollWidth <= innerWidth')
     page.once('dialog', lambda d: d.accept())
     page.click('#reset')
     assert page.evaluate("localStorage.getItem('unrelated')") == 'keep'
-    assert not download()['project']
+    assert not page.evaluate('current().project')
+    page.select_option('#template', 'Lead generation')
+    assert page.locator('.card').count() == 5
+    page.fill('#voice','Warm')
+    page.fill('#guidelines','High contrast')
+    page.fill('[data-card="0-asset"]','portrait.jpg 00:24')
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    page.check('.check input')
+    page.fill('[data-card="0-asset"]','replacement.jpg')
+    assert 'cleared' in page.inner_text('#notice')
+    page.reload()
+    draft = download()
+    assert draft['voice']=='Warm' and draft['guidelines']=='High contrast'
+    assert draft['slides'][0]['clearance']=='Pending'
+    draft['slides'][0]['clearance']='Cleared'
+    draft['voice']='<b>Friendly</b>'
+    upload(draft)
+    page.wait_for_selector('#changes')
+    assert 'Friendly' in page.inner_text('#changes') and not page.query_selector('#changes b')
+    page.click('#replace')
+    assert download()['slides'][0]['clearance']=='Pending'
+    page.once('dialog',dismiss)
+    page.click('#csv')
+    assert 'Draft' in alerts[-1]
+    page.once("dialog",dismiss)
+    upload(dict(brief,template='Unknown'))
+    page.wait_for_timeout(150)
+    assert 'template' in alerts[-1]
+    upload(brief)
+    page.click('#replace')
+    page.fill('#review','')
+    page.fill('[data-card="0-asset"]','private.jpg')
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    page.fill('[data-card="1"]','="Hello",\nnew line')
+    for check in page.locator('.check input').all():
+        check.check()
+    with page.expect_download() as result:
+        page.click('#csv')
+    import csv
+    with result.value.path().open(newline='') as f:
+        rows = list(csv.reader(f))
+    assert len(rows)==4 and rows[2][1].startswith("'=")
+    assert 'private.jpg' not in str(rows)
+    assert not errors, errors
     assert not errors, errors
     browser.close()
     print('Worksheet tests passed')

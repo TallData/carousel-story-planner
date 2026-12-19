@@ -2,6 +2,7 @@
 function validate(brief, schema, maps) {
   function check(value, rule, path) {
     const fail = () => { throw new Error('Invalid or missing ' + path) }
+    if (rule.enum && !rule.enum.includes(value)) fail()
     if ('const' in rule) {
       if (value !== rule.const) fail()
     } else if (rule.type === 'array') {
@@ -11,6 +12,9 @@ function validate(brief, schema, maps) {
       if (!value || typeof value !== 'object' || Array.isArray(value)) fail()
       if (Object.keys(value).some(key => !Object.hasOwn(rule.properties, key))) fail()
       for (const key of rule.required) check(value[key], rule.properties[key], path + '.' + key)
+      for (const key of Object.keys(value)) {
+        if (!rule.required.includes(key)) check(value[key], rule.properties[key], path + "." + key)
+      }
     } else if (typeof value !== rule.type || (rule.pattern && !new RegExp(rule.pattern).test(value))) fail()
   }
   check(brief, schema, 'brief')
