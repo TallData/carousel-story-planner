@@ -1,6 +1,8 @@
 # Carousel Story Planner
 
-A free-to-run worksheet from Beyond Normal Media that helps a small team turn a campaign idea into a slide-by-slide brief for a social carousel. Use it to plan a promotion, explain a service, answer a common customer question, or share a customer story.
+Plan a social carousel in 1–7 slides, from hook to call to action. Use Beyond Normal Media’s browser worksheet to map each slide’s purpose, draft copy, choose visuals, and hand your designer a production brief by clipboard or PDF.
+
+[Run locally](#run-locally) · [Explore the proposed agent skill and app roadmap](ROADMAP.md)
 
 [Open the hosted worksheet](https://bnm-story-map-copy.beyond-norma-4691.chatgpt.site) (Beyond Normal Media workspace access required).
 
