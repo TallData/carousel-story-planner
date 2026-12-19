@@ -1,0 +1,134 @@
+{
+  "1": [
+    [
+      "Key Message + CTA",
+      "CTA",
+      "Lead with the main message. End with one clear action."
+    ]
+  ],
+  "2": [
+    [
+      "Hook",
+      "Photo",
+      "Name the problem or promise in one line."
+    ],
+    [
+      "Takeaway + CTA",
+      "CTA",
+      "Deliver the takeaway and say what to do next."
+    ]
+  ],
+  "3": [
+    [
+      "Hook",
+      "Photo",
+      "Open with a question, tension, or bold claim."
+    ],
+    [
+      "Insight",
+      "Type",
+      "Give one useful answer, example, or proof point."
+    ],
+    [
+      "Response",
+      "CTA",
+      "Turn the insight into one clear next step."
+    ]
+  ],
+  "4": [
+    [
+      "Hook",
+      "Photo"
+    ],
+    [
+      "Tension",
+      "Type"
+    ],
+    [
+      "Shift",
+      "Photo"
+    ],
+    [
+      "Response",
+      "CTA"
+    ]
+  ],
+  "5": [
+    [
+      "Hook",
+      "Photo"
+    ],
+    [
+      "Context",
+      "Type"
+    ],
+    [
+      "Tension",
+      "Photo"
+    ],
+    [
+      "Shift",
+      "Type / Diagram"
+    ],
+    [
+      "Response",
+      "CTA"
+    ]
+  ],
+  "6": [
+    [
+      "Hook",
+      "Photo"
+    ],
+    [
+      "Context",
+      "Type"
+    ],
+    [
+      "Tension",
+      "Photo"
+    ],
+    [
+      "Shift",
+      "Type / Diagram"
+    ],
+    [
+      "Proof",
+      "Photo"
+    ],
+    [
+      "Response",
+      "CTA"
+    ]
+  ],
+  "7": [
+    [
+      "Hook",
+      "Photo"
+    ],
+    [
+      "Context",
+      "Type"
+    ],
+    [
+      "Tension",
+      "Photo"
+    ],
+    [
+      "Shift",
+      "Type / Diagram"
+    ],
+    [
+      "Proof",
+      "Photo"
+    ],
+    [
+      "Takeaway",
+      "Type"
+    ],
+    [
+      "Response",
+      "CTA"
+    ]
+  ]
+}

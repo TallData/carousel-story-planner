@@ -1,0 +1,95 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "project",
+    "goal",
+    "audience",
+    "need",
+    "cta",
+    "decisions",
+    "checks",
+    "review",
+    "slides"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "project": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "goal": {
+      "type": "string"
+    },
+    "audience": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "need": {
+      "type": "string"
+    },
+    "cta": {
+      "type": "string",
+      "pattern": "^[^\\r\\n]*$"
+    },
+    "decisions": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "pattern": "^[^\\r\\n]*$"
+      },
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "checks": {
+      "type": "array",
+      "items": {
+        "type": "boolean"
+      },
+      "minItems": 6,
+      "maxItems": 6
+    },
+    "review": {
+      "type": "string"
+    },
+    "slides": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "role",
+          "format",
+          "copy",
+          "visual",
+          "source"
+        ],
+        "properties": {
+          "role": {
+            "type": "string",
+            "pattern": "^[^\\r\\n]*$"
+          },
+          "format": {
+            "type": "string",
+            "pattern": "^[^\\r\\n]*$"
+          },
+          "copy": {
+            "type": "string"
+          },
+          "visual": {
+            "type": "string"
+          },
+          "source": {
+            "type": "string"
+          }
+        }
+      },
+      "minItems": 1,
+      "maxItems": 7
+    }
+  }
+}

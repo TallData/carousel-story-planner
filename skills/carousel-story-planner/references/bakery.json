@@ -1,0 +1,45 @@
+{
+  "version": 1,
+  "project": "Saturday pastry boxes",
+  "goal": "Increase preorders",
+  "audience": "Local weekend hosts",
+  "need": "An easy brunch",
+  "cta": "Preorder by Thursday through our bio link.",
+  "decisions": [
+    "Pastry box close-up",
+    "One sentence per slide",
+    "Confirm pickup hours"
+  ],
+  "checks": [
+    false,
+    false,
+    false,
+    false,
+    false,
+    false
+  ],
+  "review": "Confirm photo rights and pickup hours.",
+  "slides": [
+    {
+      "role": "Hook",
+      "format": "Photo",
+      "copy": "Hosting brunch this weekend?",
+      "visual": "Overhead shot of an open box",
+      "source": ""
+    },
+    {
+      "role": "Insight",
+      "format": "Type",
+      "copy": "Choose one of two pastry boxes for Saturday pickup.",
+      "visual": "Two box names side by side",
+      "source": ""
+    },
+    {
+      "role": "Response",
+      "format": "CTA",
+      "copy": "Preorder by Thursday through our bio link.",
+      "visual": "Highlight Thursday in bold",
+      "source": ""
+    }
+  ]
+}
