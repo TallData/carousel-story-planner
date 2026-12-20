@@ -14,7 +14,7 @@ description: Plan or revise a social media carousel for LinkedIn, Instagram or o
 
 ## File contract
 
-Follow references/bakery.json and references/brief.schema.json. Copy roles and formats verbatim. Use single lines for project, audience, cta and the three decisions (primary visual, copy constraint, production note). Use an empty string for unknown optional text. Use six false values for checks. Put each unresolved item on a separate line in review. For file output with Node available, run `node scripts/validate.cjs /path/to/brief.json` from this skill directory and correct any errors before delivery. Otherwise check manually against the example. Never publish or send the brief as part of planning.
+Follow references/bakery.json and references/brief.schema.json. Copy roles and formats verbatim. Use single lines for project, audience, cta and the three decisions (primary visual, copy constraint, production note). Use an empty string for unknown optional text. Use six false values for checks. Put each unresolved item on a separate line in review. For file output run `python3 scripts/check.py brief.json` from this skill directory. It automatically uses Python when Node cannot start. With Node alone run `node scripts/validate.cjs brief.json`. Correct validation errors before delivery. If neither runtime is available check manually against the schema. Never publish or send the brief as part of planning.
 
 ## Campaign and production handoff
 
@@ -22,4 +22,10 @@ Read references/templates.json when choosing an approach. Each entry gives a sug
 
 Use optional voice for tone, audience vocabulary and words to avoid. Use guidelines for visual constraints, approved typography, palette, logo usage and crop. Apply these instructions to every slide. If no profile is supplied, use plain language, concrete examples and a conversational question. Do not imply that defaults are approved brand rules.
 
-Keep evidence in source. For a supplied production file, put its reference or URL and timecode in asset. Never invent paths. Use clearance Pending for unverified imagery, Restricted for known limitations or No asset for purely typographic slides. Never grant Cleared. Preserve documented restrictions, flag asset changes for review and ask a human to verify rights. Keep unresolved dates and destinations in review even if the checklist was completed.
+Keep evidence in source. For a supplied production file, put its reference or URL and timecode in asset. Never invent paths. Use clearance Pending for unverified imagery, Restricted for known limitations or No asset for purely typographic non-Photo slides. Never grant Cleared. Preserve documented restrictions, flag asset changes for review and ask a human to verify rights. Keep unresolved dates and destinations in review even if the checklist was completed.
+
+## Review and permissions
+
+When clearance is No asset omit both asset and rights. For missing photos set Pending and omit unknown references. Put verification tasks only in review. Examples demonstrate structure only. Never transfer their dates, offers or quantities to another campaign. Use the optional slide field rights for supplied license, permission or ownership evidence. Keep it separate from the editorial source. Do not invent a clearance record. Photo slides require an asset, rights evidence and human review. Never mark Photo as No asset. Reopen clearance as Pending when supporting details change unless Restricted still applies. For edits, request the active brief JSON. A backupVersion file contains other sequences and must be restored in the worksheet before editing an individual sequence.
+
+When replacing an asset, remove the former rights record. Only carry over shared evidence if the user explicitly confirms coverage for the replacement. Preserve Restricted status and reopen all other replacement assets as Pending. Keep approval tasks out of public slide copy.

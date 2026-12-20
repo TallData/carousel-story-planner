@@ -86,6 +86,7 @@
           "source": {
             "type": "string"
           },
+          "rights": { "type": "string" },
           "asset": {
             "type": "string"
           },

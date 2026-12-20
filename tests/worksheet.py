@@ -32,7 +32,7 @@ with sync_playwright() as driver:
     brief['slides'][0]['visual'] = '<b>new photo</b>'
     assert download() == brief
     upload(brief)
-    page.click('#preview button')
+    page.click('#preview form button')
     alerts = []
     def dismiss(dialog):
         alerts.append(dialog.message)
@@ -54,12 +54,14 @@ with sync_playwright() as driver:
     page.fill('#voice','Warm')
     page.fill('#guidelines','High contrast')
     page.fill('[data-card="0-asset"]','portrait.jpg 00:24')
+    page.fill('[data-card="0-rights"]','License A')
     page.select_option('[data-card="0-clearance"]','Cleared')
     page.check('.check input')
     page.fill('[data-card="0-asset"]','replacement.jpg')
     assert 'cleared' in page.inner_text('#notice')
     page.reload()
     draft = download()
+    assert 'rights' not in draft['slides'][0]
     assert draft['voice']=='Warm' and draft['guidelines']=='High contrast'
     assert draft['slides'][0]['clearance']=='Pending'
     draft['slides'][0]['clearance']='Cleared'
@@ -80,6 +82,7 @@ with sync_playwright() as driver:
     page.click('#replace')
     page.fill('#review','')
     page.fill('[data-card="0-asset"]','private.jpg')
+    page.fill('[data-card="0-rights"]','Test license 24')
     page.select_option('[data-card="0-clearance"]','Cleared')
     page.fill('[data-card="1"]','="Hello",\nnew line')
     for check in page.locator('.check input').all():
@@ -91,6 +94,64 @@ with sync_playwright() as driver:
         rows = list(csv.reader(f))
     assert len(rows)==4 and rows[2][1].startswith("'=")
     assert 'private.jpg' not in str(rows)
+    def blocked():
+        for check in page.locator('.check input').all():
+            check.check()
+        count = len(alerts)
+        page.once('dialog', dismiss)
+        page.click('#csv')
+        assert len(alerts) == count+1 and 'Slide 1' in alerts[-1]
+    page.fill('[data-card="0-asset"]','B.jpg')
+    assert not page.input_value('[data-card="0-rights"]')
+    assert page.locator('.check input:checked').count()==0
+    page.reload()
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    assert page.input_value('[data-card="0-clearance"]')=='Pending'
+    blocked()
+    page.fill('[data-card="0-rights"]','Shared license')
+    page.reload()
+    page.once('dialog',dismiss)
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    assert page.input_value('[data-card="0-clearance"]')=='Pending'
+    page.once('dialog',lambda d:d.accept())
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    assert page.input_value('[data-card="0-clearance"]')=='Cleared'
+    page.fill('[data-card="0-source"]','Changed source')
+    assert page.input_value('[data-card="0-clearance"]') == 'Pending'
+    blocked()
+    page.fill('[data-card="0-rights"]','')
+    page.select_option('[data-card="0-clearance"]','Cleared')
+    blocked()
+    page.fill('[data-card="0-asset"]','')
+    assert page.locator('[data-card="0-clearance"] option').all_text_contents().count("No asset")==0
+    blocked()
+    for size in range(1,8):
+        page.click(f'[data-length="{size}"]')
+        page.fill('[data-card="0"]', f'Hook {size}')
+    page.click('[data-length="3"]')
+    active = download()
+    upload(active)
+    page.wait_for_selector('#loss')
+    assert 'will be deleted: 1, 2, 4, 5, 6, 7' in page.inner_text('#loss')
+    with page.expect_download() as saved:
+        page.click('#protect')
+    backup = json.loads(saved.value.path().read_text())
+    assert len(backup['alternatives']) == 6
+    page.click('#replace')
+    page.click('[data-length="4"]')
+    assert not page.input_value('[data-card="0"]')
+    upload(backup)
+    page.click('#replace')
+    page.reload()
+    assert page.input_value('[data-card="0"]') == 'Hook 3'
+    for size in range(1,8):
+        page.click(f'[data-length="{size}"]')
+        assert page.input_value('[data-card="0"]') == f'Hook {size}'
+    backup['alternatives'][0][0]['role']='wrong'
+    page.once('dialog',dismiss)
+    upload(backup)
+    page.wait_for_timeout(200)
+    assert 'role' in alerts[-1] and page.input_value('[data-card="0"]')=='Hook 7'
     assert not errors, errors
     assert not errors, errors
     browser.close()
