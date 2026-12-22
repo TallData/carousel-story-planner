@@ -1,8 +1,31 @@
 # Carousel Story Planner • 1.0.0
 
-Turn a campaign idea into a 1–7 slide social carousel with Beyond Normal Media’s skills for Codex and Claude. Review the copy, visuals and permissions in the browser worksheet, then export a production brief or Canva-ready CSV.
+Turn a campaign idea into a 1–7 slide social carousel with Beyond Normal Media’s skills for ChatGPT, Codex and Claude. Review the copy, visuals and permissions in the browser worksheet, then export a production brief or Canva-ready CSV.
 
 [Installation](START.md) · [Changes](CHANGELOG.md) · [Release process](RELEASE.md)
+
+## Install in ChatGPT
+
+1. [Download carousel-story-planner.zip](https://raw.githubusercontent.com/TallData/carousel-story-planner/851d5a3b08f805efe0f37b19fb1884dfa86ace96/downloads/carousel-story-planner.zip) and keep it zipped. Use the skill ZIP, not the full worksheet bundle.
+2. In a workspace with skill uploads enabled, open [ChatGPT Skills](https://chatgpt.com/skills) or go to **Plugins → Skills**.
+3. Choose **Add skill → Upload from your computer** and select the ZIP. Wait for **Skill uploaded** and confirm `carousel-story-planner` appears in the list.
+4. Start a new chat and try either prompt below.
+
+### Example prompts
+
+**LinkedIn**
+
+> Plan a three-slide LinkedIn carousel for event organizers showing how one conference panel can become several pieces of content. End with an invitation to book a discovery call. Include visual direction and a downloadable editable worksheet JSON brief. Leave approvals unchecked.
+
+**Instagram**
+
+> Create a three-slide Instagram carousel inviting neighbors to a free Saturday library reading. Ask them to reserve a seat at the front desk. Flag missing details for review and include brief.json.
+
+**Automatic activation verified in ChatGPT.** In a live LinkedIn test, ChatGPT selected the skill without being asked by name. The downloaded brief passed validation with three slides, the discovery call CTA and all six approvals unchecked.
+
+To check your run, expand **Worked for…** and open the tool details. Look for **Used carousel-story-planner skill**. If it doesn’t appear, try starting your prompt with “Use Carousel Story Planner.”
+
+Download the JSON and choose **Import JSON** in the [browser worksheet](https://raw.githubusercontent.com/TallData/carousel-story-planner/851d5a3b08f805efe0f37b19fb1884dfa86ace96/downloads/carousel-story-planner-1.0.0.zip) after extracting the full bundle. Review facts and image permissions before approving the brief.
 
 ## Claude and Claude Code
 
@@ -32,7 +55,7 @@ Edit copy, visuals, sources and open questions. Changing length switches to sepa
 - **Review changes.** Editing the brief clears previous checks. If another tab writes to the same draft, the older view pauses autosave. Download that view before reloading. Use one editing tab at a time.
 - **Prepare Canva copy.** Resolve review items, fill campaign fields, copy and visual direction, clear referenced assets and photo slides, then complete the checklist. Canva CSV produces one row per slide with Page and Copy only. In Canva Bulk Create, upload the CSV and map Copy to a text element on a single-page template. Review line breaks, any protective apostrophe before a formula-like value, and image placement manually. The worksheet never uploads data to Canva.
 
-### Check skill activation
+### Check Codex skill activation
 
 Start a new Codex session after installation. Confirm carousel-story-planner appears in the skill list. Without naming the skill, ask “Plan a three-slide Instagram carousel for our Saturday pastry boxes. Local hosts can preorder via the bio link by Thursday. Return editable worksheet JSON.” Verify the session actually selected the skill by inspecting its skill activity or a read of SKILL.md. Validate the saved file with the command below, substituting its path for the bakery example. Discovery and valid JSON alone do not demonstrate automatic activation.
 
